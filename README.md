@@ -194,15 +194,11 @@ We will use the following command which allows to retrieve the MD5 hash value of
 md5sum filename
 ```
 
-![[Q5-1.png]]
+<img width="1175" height="212" alt="Q5-1" src="https://github.com/user-attachments/assets/c3539b30-1dc1-4cfe-b5ea-4888a6c07f8b" />
 
-![[Q5-2.png]]
+<img width="1909" height="377" alt="Q5-2" src="https://github.com/user-attachments/assets/3cb246a4-434a-418f-8f9a-caf06cee893e" />
 
-![[Q5-3.png]]
 
-![[Q5-4.png]]
-
-![[Q5-5.png]]
 
 
 The hash value analysis for each file lead to the cve-2021-40444 MSHTML vulnerability that was found in September 2021.
