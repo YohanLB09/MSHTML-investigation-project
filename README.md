@@ -1,4 +1,4 @@
-# MSHTML-investigation-project
+# MSHTML Investigation Project
 
 ## Challenge Description
 
