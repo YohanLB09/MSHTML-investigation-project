@@ -211,11 +211,16 @@ cve-2021-40444
 ---------------------
 ## Mitigation
 
-- These mitigations work by blocking ActiveX controls 
-- Disable document preview in Windows Explorer. 
-- Download the following Microsoft security update (find it).
-- Educate users about phishing attacks, to ensure that they remain vigilant about opening any type of files or links.
------
+- **Apply the Latest Microsoft Security Update**
+  - Install the security patch relevant to address [CVE-2021-40444](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-40444)
+- **Block ActiveX controls in Office Documents**
+  - Use Group Policy or registry settings to disable ActiveX controls, which were leveraged in this exploit.
+- **Disable document preview in File Explorer**
+  - Turn off the “Show preview handlers in preview pane” setting in File Explorer to prevent automatic rendering of potentially malicious files
+- **Educate Users About Phishing and Malicious Attachments**
+  - Train users to recognize and avoid suspicious emails, links, and file attachments, especially from unknown sources.
+
+-------
 ## References
 
 [Cheat Sheet for Analyzing Malicious Documents | SANS Institute](https://www.sans.org/posters/cheat-sheet-for-analyzing-malicious-documents)
