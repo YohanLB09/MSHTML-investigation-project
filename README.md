@@ -2,6 +2,8 @@
 
 <img width="831" height="412" alt="Project pic" src="https://github.com/user-attachments/assets/514a106a-2846-4293-b52c-a491f104c9ee" />
 
+*Picture taken from [BleepingComputer](https://www.bleepingcomputer.com/news/security/microsoft-shares-temp-fix-for-ongoing-office-365-zero-day-attacks/)*
+
 ## Challenge Description
 
 This **LetsDefend** challenge is based on the Microsoft MSHTML zero-day vulnerability that was found in 2021. According to Microsoft, this vulnerability involved a hacker tricking someone into opening a dangerous Office document, like a Word file, which secretly contained web-like features powered by Microsoft’s built-in browser engine (MSHTML). When opened, the file activates a hidden tool called an ActiveX control, a small executable piece of code, which could then take control of the computer and do harmful things like installing malware or stealing data, often without the user even noticing.
