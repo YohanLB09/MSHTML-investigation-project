@@ -47,7 +47,7 @@ python3 zipdump.py -s 9 -d ~/Desktop/ChallengeFiles/Employees_Contact_Audit_Oct_
 
 This XML output from `word/_rels/document.xml.rels`which represents the document's relationships, indicates a highly suspicious external link via `Relationship Id="rId5"`. Its `Type` is `oleObject`and its `Target` is an `mhtml` URI pointing to the IP address `175.24.190.249`, attempting to retrieve `note.html`. This strongly suggests an attempt to exploit a vulnerability to fetch and potentially execute content from a remote server.
 
-Additionally, the following XML output from the word/document.xml (index 10) confirms the previous observation; linked OLE object (Object Linking and Embedding)  of type `htmlfile` with `r:id="rId5"`which strongly indicates a potential external connection or exploit attempt.
+Additionally, the following XML output from the word/document.xml (index 10) confirms the previous observation; linked `OLEobject` (Object Linking and Embedding)  of type `htmlfile` with `r:id="rId5"`which strongly indicates a potential external connection or exploit attempt.
 The other relationships don't indicate malicious activity for the `.docx` file.
 
 <img width="1898" height="949" alt="Q1-3" src="https://github.com/user-attachments/assets/bc5d7821-f4e1-4db6-9ab7-885fc9f909dc" />
@@ -76,7 +76,7 @@ Since this file is also a `.docx` file, we need to extract its content to see wh
 python3 zipdump.py ~/Desktop/ChallengeFiles/Employee_W2_Form.docx
 ```
 
-![[Q2-1.png]]
+<img width="944" height="327" alt="Q2-1" src="https://github.com/user-attachments/assets/5567d6fb-70a6-4928-87f2-2742285e451e" />
 
 Again, the  `zipdump.py` output for `Employee_W2_Form.docx` appears standard for a docx document. Looking at the XML file names, there are no indication of VBA macros, embedded executables, script files, or unusually named files. 
 
@@ -87,30 +87,29 @@ The following command extracts the raw content of the thirteenth stream (index 1
 python3 zipdump.py -s 13 -d ~/Desktop/ChallengeFiles/Employee_W2_Form.docx | python3 re-search.py "(http[s]?://[^\s\"']+|[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+|(?:\d{1,3}\.){3}\d{1,3})"
 ```
 
-![[Q2-2.png]]
+<img width="1892" height="625" alt="Q2-2" src="https://github.com/user-attachments/assets/0f379628-cb0e-4bbb-ae62-5a343ff75cdb" />
 
 Here, the suspicious element is the domain `arsenal.30cm.tw` appearing twice in relation to `oleObject` and `word.html`. This suggests a potential OLE exploit attempting to load content from an external, non-standard domain within a Word document, which is a common tactic for malware delivery or command and control. The domain `arsenal.30cm.tw` should be further investigated with [Virustotal]([VirusTotal - Home](https://www.virustotal.com/gui/home/upload))and [ANY.RUN]([Interactive Online Malware Analysis Sandbox - ANY.RUN](https://app.any.run/#register)).
 
-![[Q2-4 1.png]]
+<img width="1868" height="943" alt="Q2-4" src="https://github.com/user-attachments/assets/9218636f-a9ca-4cfb-aa71-d6c48cb3c05f" />
 
-![[Q2-5 1.png]]
+<img width="1870" height="947" alt="Q2-5" src="https://github.com/user-attachments/assets/1447b833-ff7b-4ac4-add6-5d74e902f65f" />
 
 The domain `arsenal.30cm.tw` is flagged as "Malicious" by multiple security vendors on VirusTotal. Furthermore, examining the "RELATIONS" tab reveals its presence in various other files, some of which attempt to connect to or embed the domain upon opening or execution. These strongly indicate the malicious nature of `arsenal.30cm.tw`. As best practice, we will further investigate this domain using a sandboxed environment like ANY.RUN. This will provide the crucial behavioral context that static analysis tools like VirusTotal might miss, offering a comprehensive view of how the domain interacts within a live system.
 
-![[Q2-6.png]]
+<img width="1909" height="969" alt="Q2-6" src="https://github.com/user-attachments/assets/f8a6db52-3f40-48f2-84b5-f00bfd6657f8" />
 
 The lack of activity in ANY.RUN is attributed to the domain being unreachable/offline at the time of dynamic analysis, which does not negate its past or potential malicious nature. 
 While our existing evidence found in Virustotal is strong, it's always good practice in cybersecurity to gather as much intelligence as possible. We'll take a look at another Threat Intelligence platform called [OTX ]([LevelBlue - Open Threat Exchange](https://otx.alienvault.com/)).
 
-![[Screenshot 2025-07-31 061913 1.png]]
+<img width="1896" height="836" alt="Q2-7" src="https://github.com/user-attachments/assets/003933de-43b1-4720-a7fa-a978c6989f78" />
 
-![[Screenshot 2025-07-31 061941 1.png]]
+<img width="1894" height="947" alt="Q2-8" src="https://github.com/user-attachments/assets/546b2e9a-ade7-471e-9702-d1dff18d834a" />
 
-This OTX output definitively confirms `arsenal.30cm.tw` is malicious because it explicitly states the domain "hosted" and "communicated" with "1 malicious files," one of which is specifically identified as "SLF:MamacseMacro.A" and confirmed to be a Trojan via its SHA-256 hash. Additionally, the presence of an "Open directory" highlights a severe vulnerability exploited to distribute malware, and the Passive DNS records link the domain to IP addresses known for malicious activity on a cloud hosting provider frequently abused by threat actors.
+This OTX output definitively confirms `arsenal.30cm.tw` is malicious because it explicitly states the domain "hosted" and "communicated" with "1 malicious files," one of which is specifically identified as "SLF:MamacseMacro.A" and confirmed to be a Trojan via its SHA-256 hash. Additionally, the presence of an "Open directory" highlights a severe vulnerability exploited to distribute malware, and the Passive DNS records link the domain to IP addresses known for malicious activity on `DigitalOcean` which is a cloud hosting provider frequently abused by threat actors (.
 
 **Answer to the question:**
 arsenal.30cm.tw
-
 
 ### Question 3: Examining the Work_From_Home_Survey.doc file, what is the malicious domain in the doc file?
 
