@@ -194,19 +194,15 @@ We will use the following command which allows to retrieve the MD5 hash value of
 md5sum filename
 ```
 
+
 <img width="1175" height="212" alt="Q5-1" src="https://github.com/user-attachments/assets/c3539b30-1dc1-4cfe-b5ea-4888a6c07f8b" />
 
 <img width="1909" height="377" alt="Q5-2" src="https://github.com/user-attachments/assets/3cb246a4-434a-418f-8f9a-caf06cee893e" />
 
-
-
-
-The hash value analysis for each file lead to the cve-2021-40444 MSHTML vulnerability that was found in September 2021.
+The hash value analysis for each file lead to the `cve-2021-40444` MSHTML vulnerability that was found in September 2021.
 
 **Answer to the question:**
-cve-2021-40444
-
-
+`cve-2021-40444`
 
 ---------------------
 ## Mitigation
@@ -219,7 +215,6 @@ cve-2021-40444
   - Turn off the “Show preview handlers in preview pane” setting in File Explorer to prevent automatic rendering of potentially malicious files
 - **Educate Users About Phishing and Malicious Attachments**
   - Train users to recognize and avoid suspicious emails, links, and file attachments, especially from unknown sources.
-
 -------
 ## References
 
