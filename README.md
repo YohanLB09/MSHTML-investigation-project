@@ -34,8 +34,6 @@ The following command reports the content of the specified ZIP file:
 ```
 python3 zipdump.py ~/Desktop/ChallengeFiles/Employees_Contact_Audit_Oct_2021.docx
 ```
-
-
 <img width="1084" height="388" alt="Q1-1" src="https://github.com/user-attachments/assets/d552ae60-6f2c-4f21-bd73-88c47e8c5c3e" />
 
 The `zipdump.py` output for `Employees_Contact_Audit_Oct_2021.docx` appears standard for a docx document, lacking immediate malicious indicators like VBA macros (`vbaProject.bin`or `word/vbaData.bin`), embedded executables  (`.exe`, `.dll`), script files (`.ps1`, `.bat`, `.vbs`, `.js`), or unusually named files. 
@@ -45,21 +43,20 @@ We will use the following command which extracts the raw content of the ninth st
 ```
 python3 zipdump.py -s 9 -d ~/Desktop/ChallengeFiles/Employees_Contact_Audit_Oct_2021.docx | python3 xmldump.py pretty
 ```
+<img width="1896" height="461" alt="Q1-2" src="https://github.com/user-attachments/assets/ae656fcd-dabb-44cf-b597-ccc69671d208" />
 
-![[Q1-2.png]]
-
-This XML output from `word/_rels/document.xml.rels`which represents the document's relationships, indicates a highly suspicious external link via `Relationship Id="rId5"`. Its `Type` is `oleObject`and its `Target` is an `mhtml` URI pointing to an IP address (`175.24.190.249`) attempting to retrieve `note.html`. This strongly suggests an attempt to exploit a vulnerability to fetch and potentially execute content from a remote server.
+This XML output from `word/_rels/document.xml.rels`which represents the document's relationships, indicates a highly suspicious external link via `Relationship Id="rId5"`. Its `Type` is `oleObject`and its `Target` is an `mhtml` URI pointing to the IP address `175.24.190.249`, attempting to retrieve `note.html`. This strongly suggests an attempt to exploit a vulnerability to fetch and potentially execute content from a remote server.
 
 Additionally, the following XML output from the word/document.xml (index 10) confirms the previous observation; linked OLE object (Object Linking and Embedding)  of type `htmlfile` with `r:id="rId5"`which strongly indicates a potential external connection or exploit attempt.
 The other relationships don't indicate malicious activity for the `.docx` file.
 
-![[Q1-3.png]]
+<img width="1898" height="949" alt="Q1-3" src="https://github.com/user-attachments/assets/bc5d7821-f4e1-4db6-9ab7-885fc9f909dc" />
 
 To confirm our observation and verify the reputation of this suspicious IP address , we'll consult Threat Intelligence platforms such as [VirusTotal](https://www.virustotal.com/gui/home/upload) and [AbuseIPDB](https://www.abuseipdb.com/). We'll use both for a more complete analysis.
 
-![[Vendor's analysis_Q1.png]]
+<img width="1891" height="963" alt="Q1-4" src="https://github.com/user-attachments/assets/7d5a4b11-87e1-4aed-9155-80ba6c112ca7" />
 
-![[Relationship tab on VT_Q1.png]]
+<img width="1893" height="963" alt="Q1-5" src="https://github.com/user-attachments/assets/2b20e095-51bf-4b47-b7ee-70fffa6cc848" />
 
 As shown by the security vendors' analysis in Virustotal, the IP address `175.24.190.249` is flagged as "Malicious" which indicates that their own intelligence and detection engines have identified it as a threat. Additionally, if we take a look at the "RELATIONS" tab, we can also see that this IP address communicates with the Employees_Contact_Audit_Oct_2021.docx file, which confirms that this file is infected with an embedded link leading to the IP address. 
 
