@@ -1,5 +1,7 @@
 # MSHTML Investigation Project
 
+<img width="831" height="412" alt="Project pic" src="https://github.com/user-attachments/assets/514a106a-2846-4293-b52c-a491f104c9ee" />
+
 ## Challenge Description
 
 This LetsDefend challenge is based on the Microsoft MSHTML zero-day vulnerability that was found in 2021. According to Microsoft, this vulnerability involved a hacker tricking someone into opening a dangerous Office document, like a Word file, which secretly contained web-like features powered by Microsoft’s built-in browser engine (MSHTML). When opened, the file activates a hidden tool called an ActiveX control, a small executable piece of code, which could then take control of the computer and do harmful things like installing malware or stealing data, often without the user even noticing.
@@ -33,8 +35,8 @@ The following command reports the content of the specified ZIP file:
 python3 zipdump.py ~/Desktop/ChallengeFiles/Employees_Contact_Audit_Oct_2021.docx
 ```
 
-![[Q1-1.png]]
 
+<img width="1084" height="388" alt="Q1-1" src="https://github.com/user-attachments/assets/d552ae60-6f2c-4f21-bd73-88c47e8c5c3e" />
 
 The `zipdump.py` output for `Employees_Contact_Audit_Oct_2021.docx` appears standard for a docx document, lacking immediate malicious indicators like VBA macros (`vbaProject.bin`or `word/vbaData.bin`), embedded executables  (`.exe`, `.dll`), script files (`.ps1`, `.bat`, `.vbs`, `.js`), or unusually named files. 
 However, this doesn't preclude hidden malicious external links or objects. Therefore, our next step is to analyze the document's XML files for such links, focusing on `word/_rels/document.xml.rels` as it's designed to define external relationships.
@@ -229,7 +231,3 @@ The hash value analysis for each file lead to the `cve-2021-40444` MSHTML vulner
 [Didier Stevens | (blog 'DidierStevens)](https://blog.didierstevens.com/)
 
 [DidierStevensSuite/zipdump.py at master · DidierStevens/DidierStevensSuite · GitHub](https://github.com/DidierStevens/DidierStevensSuite/blob/master/zipdump.py)
-
-[LetsDefend — MSHTML Challenge Walkthrough | by Drew Arpino | Medium](https://stumblesec.medium.com/letsdefend-mshtml-challenge-walkthrough-f17c58f537fa) 
-
-[MSHTML - LetsDefend | CVE-2021-40444 challenge | Medium](https://ritamdey.medium.com/mshtml-letsdefend-ff675dcce180)
