@@ -89,7 +89,7 @@ python3 zipdump.py -s 13 -d ~/Desktop/ChallengeFiles/Employee_W2_Form.docx | pyt
 
 <img width="1892" height="625" alt="Q2-2" src="https://github.com/user-attachments/assets/0f379628-cb0e-4bbb-ae62-5a343ff75cdb" />
 
-Here, the suspicious element is the domain `arsenal.30cm.tw` appearing twice in relation to `oleObject` and `word.html`. This suggests a potential OLE exploit attempting to load content from an external, non-standard domain within a Word document, which is a common tactic for malware delivery or command and control. The domain `arsenal.30cm.tw` should be further investigated with [Virustotal]([VirusTotal - Home](https://www.virustotal.com/gui/home/upload))and [ANY.RUN]([Interactive Online Malware Analysis Sandbox - ANY.RUN](https://app.any.run/#register)).
+Here, the suspicious element is the domain `arsenal.30cm.tw` appearing twice in relation to `oleObject` and `word.html`. This suggests a potential OLE exploit attempting to load content from an external, non-standard domain within a Word document, which is a common tactic for malware delivery or command and control. The domain `arsenal.30cm.tw` should be further investigated with [VirusTotal](https://www.virustotal.com/gui/home/upload) and [ANY.RUN](https://app.any.run/#register).
 
 <img width="1868" height="943" alt="Q2-4" src="https://github.com/user-attachments/assets/9218636f-a9ca-4cfb-aa71-d6c48cb3c05f" />
 
@@ -100,7 +100,7 @@ The domain `arsenal.30cm.tw` is flagged as "Malicious" by multiple security vend
 <img width="1909" height="969" alt="Q2-6" src="https://github.com/user-attachments/assets/f8a6db52-3f40-48f2-84b5-f00bfd6657f8" />
 
 The lack of activity in ANY.RUN is attributed to the domain being unreachable/offline at the time of dynamic analysis, which does not negate its past or potential malicious nature. 
-While our existing evidence found in Virustotal is strong, it's always good practice in cybersecurity to gather as much intelligence as possible. We'll take a look at another Threat Intelligence platform called [OTX ]([LevelBlue - Open Threat Exchange](https://otx.alienvault.com/)).
+While our existing evidence found in Virustotal is strong, it's always good practice in cybersecurity to gather as much intelligence as possible. We'll take a look at another Threat Intelligence platform called [OTX](https://otx.alienvault.com/).
 
 <img width="1896" height="836" alt="Q2-7" src="https://github.com/user-attachments/assets/003933de-43b1-4720-a7fa-a978c6989f78" />
 
@@ -164,7 +164,7 @@ python3 zipdump.py -s 19 -d ~/Desktop/ChallengeFiles/income_tax_and_benefit_retu
 
 <img width="1450" height="442" alt="Q4-2" src="https://github.com/user-attachments/assets/58b09b0f-46f0-4ecf-afa6-e2397abf7fdc" />
 
-The output indicates that the `.docx` file contains an embedded external relationship pointing to the domain `hidusi.com`, specifically to the URL `http://hidusi.com/e8c76295a5f9acb7/side.html`. Again, this is suspicious because such external links in Office documents are often used to load malicious content or track user activity. For a more in-depth analysis, we will investigate the domain further with [Virustotal]([VirusTotal - Home](https://www.virustotal.com/gui/home/upload))and [ANY.RUN]([Interactive Online Malware Analysis Sandbox - ANY.RUN](https://app.any.run/#register))
+The output indicates that the `.docx` file contains an embedded external relationship pointing to the domain `hidusi.com`, specifically to the URL `http://hidusi.com/e8c76295a5f9acb7/side.html`. Again, this is suspicious because such external links in Office documents are often used to load malicious content or track user activity. For a more in-depth analysis, we will investigate the domain further with [VirusTotal](https://www.virustotal.com/gui/home/upload) and [ANY.RUN](https://app.any.run/#register).
 
 <img width="1886" height="928" alt="Q4-3" src="https://github.com/user-attachments/assets/a55c474d-3670-4992-a292-a483470ea0cf" />
 
@@ -183,7 +183,7 @@ hidusi.com
 
 ### Question 5: What is the vulnerability the above files exploited?
 
-To answer this question, we will retrieve the hash value from each file and verify which vulnerability they are related to with Virustotal.. 
+To answer this question, we will retrieve the hash value from each file and verify which vulnerability they are related to with [VirusTotal](https://www.virustotal.com/gui/home/upload). 
 
 We will use the following command which allows to retrieve the MD5 hash value of the specified file: 
 ```
