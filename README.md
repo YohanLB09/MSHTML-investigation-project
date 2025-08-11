@@ -120,7 +120,7 @@ The following command performs a quick analysis of the `.doc` file to detect **m
 python3 oleid.py ~/Desktop/ChallengeFiles/Work_From_Home_Survey.doc
 ```
 
-![[Q3-1.png]]
+<img width="1192" height="470" alt="Q3-1" src="https://github.com/user-attachments/assets/81de87e4-24b9-4e8e-8349-8b6dba49d793" />
 
 The output from the `oleid` tool indicates the presence of 1 external relationship, which is suspicious because `.doc` files typically don't use external relationships like `.docx` files do. If `oleid` flags one, it may suggest an embedded object or link crafted to connect to a remote server, a common tactic in phishing or malware delivery.
 
@@ -131,14 +131,13 @@ The following command will attempt to extract embedded objects and reveal any UR
 python3 olobj.py ~/Desktop/ChallengeFiles/Work_From_Home_Survey.doc
 ```
 
-![[Q3-2.png]]
+<img width="1227" height="165" alt="Q3-2" src="https://github.com/user-attachments/assets/09c9e62d-d680-420b-bbfc-d35db2098751" />
 
 The output of the `oleobj` command reveals a suspicious URL pointing to the domain `trendparlye.com`, which raises red flags due to its unusual name and potential use in phishing or malware delivery. The output also indicate that the suspicious URL is potentially used as an exploit for CVE-2021-40444. To investigate further, we’ll check this domain on [VirusTotal](https://www.virustotal.com/). This will help us confirm that `trendparlye.com` has been flagged as malicious, linked to known malware campaigns, or found embedded in other suspicious files or URLs.
 
+<img width="1909" height="923" alt="Q3-3" src="https://github.com/user-attachments/assets/97858311-6e5b-41c2-b3a9-eca0e70a38a0" />
 
-![[Q3-3.png]]
-
-![[Q3-4.png]]
+<img width="1903" height="831" alt="Q3-4" src="https://github.com/user-attachments/assets/21701435-5bd3-4224-bf0c-eb21821caa67" />
 
 Multiple trusted security vendors classify the domain `trendparlye.com` as malicious or malware-related, reinforcing its threat profile. Additionally, in the "RELATIONS" tab, This domain is flagged as malicious, with 9 out of 94 engines detecting it as suspicious. Passive DNS records show it resolved to IP `99.83.154.118` in 2022 with detections, while an earlier resolution to `127.0.0.1` likely reflects sandbox behavior or malware redirection. It has been linked to five malicious files, including RAR, ZIP, and Office Documents such as the one we are currently analyzing, confirming its malicious nature, and suggesting its use in phishing or malware distribution campaigns involving fake surveys and criminal-themed lures.
 
@@ -149,33 +148,32 @@ trendparlye.com
 
 Here, just like for Question #2, we are dealing with a `.docx` file and looking for a malicious domain. To do so, we need to extract the content of the `income_tax_and_benefit_return_2021.docx` file to see which XML objects it contains. 
 
-We will use the same commands to achieve this:
+We will use the same commands as before to achieve this:
 ```
 python3 zipdump.py ~/Desktop/ChallengeFiles/income_tax_and_benefit_return_2021.docx 
 ```
 
-![[Q4-1 2.png]]
+<img width="1109" height="379" alt="Q4-1" src="https://github.com/user-attachments/assets/f259fa80-9e58-4a8c-a7ab-69135b1e106e" />
 
 Again, the  `zipdump.py` output for `income_tax_and_benefit_return_2021.docx` appears standard for a docx document. However, just like previously, we will focus on `word/_rels/document.xml.rels` (index 19) as it's designed to define external links.
 
-We'll use the same command as question #2; to search the content of the `.docx` file for any common web addresses, domain names, or IP addresses:
+We will use the following command to search the content of the `.docx` file for any common web addresses, domain names, or IP addresses:
 ```
 python3 zipdump.py -s 19 -d ~/Desktop/ChallengeFiles/income_tax_and_benefit_return_2021.docx | python3 re-search.py "(http[s]?://[^\s\"']+|[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+|(?:\d{1,3}\.){3}\d{1,3})"
 ```
 
-![[Q4-2 1.png]]
+<img width="1450" height="442" alt="Q4-2" src="https://github.com/user-attachments/assets/58b09b0f-46f0-4ecf-afa6-e2397abf7fdc" />
 
 The output indicates that the `.docx` file contains an embedded external relationship pointing to the domain `hidusi.com`, specifically to the URL `http://hidusi.com/e8c76295a5f9acb7/side.html`. Again, this is suspicious because such external links in Office documents are often used to load malicious content or track user activity. For a more in-depth analysis, we will investigate the domain further with [Virustotal]([VirusTotal - Home](https://www.virustotal.com/gui/home/upload))and [ANY.RUN]([Interactive Online Malware Analysis Sandbox - ANY.RUN](https://app.any.run/#register))
 
+<img width="1886" height="928" alt="Q4-3" src="https://github.com/user-attachments/assets/a55c474d-3670-4992-a292-a483470ea0cf" />
 
-![[Q4-3.png]]
+<img width="1904" height="966" alt="Q4-4" src="https://github.com/user-attachments/assets/e5771c1b-4c84-41f7-a42f-9afe3cf8c898" />
 
-![[Q4-4.png]]
 
 The Virustotal output from the "DETECTION" tab indicates that the domain `hidusi.com` is classified as malicious by multiple trusted security vendors. Additionally, in the "RELATIONS" tab, This domain is also flagged with 15 out of 94 engines detecting it as suspicious. Passive DNS records show it has resolved to multiple IP addresses with a history of detections. The domain is associated with numerous malicious files, including Office Open XML documents and executables with high detection rates (e.g., `bpekybwytq.exe` at 44/67). Some of these files use names associated with known exploits, indicating the domain is likely used for distributing malware via phishing attacks.
 
-
-![[Q4-5 1.png]]
+<img width="1227" height="165" alt="Q5-1" src="https://github.com/user-attachments/assets/c4adb963-c771-4cf1-a1ae-90a14cc8ca52" />
 
 The IoCs from the ANY.RUN analysis indicate that the domain `hidusi.com` is highly suspicious. The analysis shows that visiting this URL leads to the dropping of multiple files with suspicious SHA256 hashes into temporary and browser data directories, specifically within folders related to an unpacker process. This activity is strongly indicative of a malicious browser extension being installed.
 The domain also makes numerous requests for images, stylesheets, and other files, which is a common tactic used to mimic a legitimate website. Additionally, there are DNS requests to other domains, suggesting potential communication with other services. The overall behavior points to a compromised session resulting from visiting the domain.
@@ -192,10 +190,15 @@ We will use the following command which allows to retrieve the MD5 hash value of
 md5sum filename
 ```
 
-
 <img width="1175" height="212" alt="Q5-1" src="https://github.com/user-attachments/assets/c3539b30-1dc1-4cfe-b5ea-4888a6c07f8b" />
 
 <img width="1909" height="377" alt="Q5-2" src="https://github.com/user-attachments/assets/3cb246a4-434a-418f-8f9a-caf06cee893e" />
+
+<img width="1909" height="374" alt="Q5-3" src="https://github.com/user-attachments/assets/9aec14c9-61ae-4de7-ba29-53f2c291d682" />
+
+<img width="1905" height="369" alt="Q5-4" src="https://github.com/user-attachments/assets/16fc07ac-2a76-4241-883f-9fea426503ad" />
+
+<img width="1907" height="367" alt="Q5-5" src="https://github.com/user-attachments/assets/0697ba01-bcc9-4b75-a8c4-932b97d5e2dc" />
 
 The hash value analysis for each file lead to the `cve-2021-40444` MSHTML vulnerability that was found in September 2021.
 
@@ -206,11 +209,11 @@ The hash value analysis for each file lead to the `cve-2021-40444` MSHTML vulner
 ## Mitigation
 
 - **Apply the Latest Microsoft Security Update**
-  - Install the security patch relevant to address [CVE-2021-40444](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-40444)
+  - Install the security patch relevant to address [CVE-2021-40444](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-40444).
 - **Block ActiveX controls in Office Documents**
   - Use Group Policy or registry settings to disable ActiveX controls, which were leveraged in this exploit.
 - **Disable document preview in File Explorer**
-  - Turn off the “Show preview handlers in preview pane” setting in File Explorer to prevent automatic rendering of potentially malicious files
+  - Turn off the “Show preview handlers in preview pane” setting in File Explorer to prevent automatic rendering of potentially malicious files.
 - **Educate Users About Phishing and Malicious Attachments**
   - Train users to recognize and avoid suspicious emails, links, and file attachments, especially from unknown sources.
 -------
