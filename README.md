@@ -62,9 +62,9 @@ As shown by the security vendors' analysis in Virustotal, the IP address `175.24
 
 We'll also take a look at [AbuseIPDB](https://www.abuseipdb.com/):
 
-![[AbuseIPDB_Q1.png]]
+<img width="1363" height="868" alt="Q1-6" src="https://github.com/user-attachments/assets/eb757a52-4ea4-471b-a2e5-91395ce38296" />
 
-Despite malicious activity confirmed in our previous analysis and VirusTotal, the IP's absence from AbuseIPDB strongly suggests its activity was targeted or specialized, rather than generating the broad "abuse" traffic AbuseIPDB collects. This aligns with the nature of a zero-day vulnerability, which is typically exploited discreetly to avoid detection. Additionally, the suspicious finding that the IP originates from China, despite being linked to an English-language document, further strengthens the assessment of malicious intent and likely foreign adversary involvement.
+Despite confirmed malicious activity in our prior analysis and on VirusTotal, the IP's absence from AbuseIPDB suggests its behavior was targeted or specialized, rather than generating the broad-spectrum abuse traffic typically flagged by AbuseIPDB. This aligns with the characteristics of a zero-day vulnerability, which is often exploited discreetly to evade detection. Furthermore, the suspicious detail that the IP originates from China, despite being associated with an English-language document, adds weight to the assessment of malicious intent and points toward potential involvement by a foreign adversary.
 
 **Answer to the question:**
 175.24.190.249
