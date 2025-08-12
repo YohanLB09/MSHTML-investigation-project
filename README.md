@@ -1,4 +1,4 @@
-# MSHTML Investigation Project
+# Zero-Day Vulnerability Investigation – MSHTML Challenge
 
 <img width="831" height="412" alt="Project pic" src="https://github.com/user-attachments/assets/514a106a-2846-4293-b52c-a491f104c9ee" />
 
