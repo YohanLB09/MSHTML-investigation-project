@@ -1,4 +1,4 @@
-# Zero-Day Vulnerability Investigation – MSHTML Challenge
+# Zero-Day Vulnerability Investigation – MSHTML Challenge (CVE-2021-40444)
 
 <img width="831" height="412" alt="Project pic" src="https://github.com/user-attachments/assets/514a106a-2846-4293-b52c-a491f104c9ee" />
 
