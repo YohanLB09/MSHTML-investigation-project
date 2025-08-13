@@ -69,7 +69,7 @@ We'll also take a look at [AbuseIPDB](https://www.abuseipdb.com/):
 Despite confirmed malicious activity in our prior analysis and on VirusTotal, the IP's absence from AbuseIPDB suggests its behavior was targeted or specialized, rather than generating the broad-spectrum abuse traffic typically flagged by AbuseIPDB. This aligns with the characteristics of a zero-day vulnerability, which is often exploited discreetly to evade detection. Furthermore, the suspicious detail that the IP originates from China, despite being associated with an English-language document, adds weight to the assessment of malicious intent and points toward potential involvement by a foreign adversary.
 
 **Answer to the question:**
-175.24.190.249
+`175.24.190.249`
 
 ### Question 2: Examining the Employee_W2_Form.docx file, what is the malicious domain in the docx file?
 
@@ -111,7 +111,7 @@ While our existing evidence found in Virustotal is strong, it's always good prac
 This OTX output definitively confirms `arsenal.30cm.tw` is malicious because it explicitly states the domain "hosted" and "communicated" with "1 malicious files," one of which is specifically identified as "SLF:MamacseMacro.A" and confirmed to be a Trojan via its SHA-256 hash. Additionally, the presence of an "Open directory" highlights a severe vulnerability exploited to distribute malware, and the Passive DNS records link the domain to IP addresses known for malicious activity on `DigitalOcean` which is a cloud hosting provider frequently abused by threat actors (.
 
 **Answer to the question:**
-arsenal.30cm.tw
+`arsenal.30cm.tw`
 
 ### Question 3: Examining the Work_From_Home_Survey.doc file, what is the malicious domain in the doc file?
 
@@ -144,7 +144,7 @@ The output of the `oleobj` command reveals a suspicious URL pointing to the doma
 Multiple trusted security vendors classify the domain `trendparlye.com` as malicious or malware-related, reinforcing its threat profile. Additionally, in the "RELATIONS" tab, This domain is flagged as malicious, with 9 out of 94 engines detecting it as suspicious. Passive DNS records show it resolved to IP `99.83.154.118` in 2022 with detections, while an earlier resolution to `127.0.0.1` likely reflects sandbox behavior or malware redirection. It has been linked to five malicious files, including RAR, ZIP, and Office Documents such as the one we are currently analyzing, confirming its malicious nature, and suggesting its use in phishing or malware distribution campaigns involving fake surveys and criminal-themed lures.
 
 **Answer to the question:**
-trendparlye.com
+`trendparlye.com`
 
 ### Question 4: Examining the income_tax_and_benefit_return_2021.docx file, what is the malicious domain in the docx file?
 
@@ -181,7 +181,7 @@ The IoCs from the ANY.RUN analysis indicate that the domain `hidusi.com` is high
 The domain also makes numerous requests for images, stylesheets, and other files, which is a common tactic used to mimic a legitimate website. Additionally, there are DNS requests to other domains, suggesting potential communication with other services. The overall behavior points to a compromised session resulting from visiting the domain.
 
 **Answer to the question:**
-hidusi.com
+`hidusi.com`
 
 ### Question 5: What is the vulnerability the above files exploited?
 
